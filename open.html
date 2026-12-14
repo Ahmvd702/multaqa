@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فتح التطبيق في Expo Go</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f1a1b;color:#eef3f2;font:18px/1.6 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+a{display:block;background:#cd903e;color:#1b1205;text-decoration:none;font-weight:700;border-radius:16px;padding:18px 24px;font-size:20px;margin:20px 0}
+small{color:#a9bcbd}
+img{width:110px;height:110px;background:#fff;border-radius:50%;padding:6px}
+</style>
+</head>
+<body>
+<div>
+<img src="logo.png" alt="">
+<h2>تطبيق ملتقى اهالي قرن ظبي</h2>
+<a href="exp://10.0.0.13:8081">افتح التطبيق في Expo Go</a>
+<small>لازم يكون الجوال على نفس شبكة الواي فاي مع الكمبيوتر، وتطبيق Expo Go مثبت.</small>
+</div>
+<script>setTimeout(function(){location.href='exp://10.0.0.13:8081'},600)</script>
+</body>
+</html>
