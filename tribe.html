@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tribe app prototype (first version)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ee,#0f1a1b);--ink:light-dark(#14262a,#eef3f2);--mute:light-dark(#5b6b6d,#a9bcbd);--red:#2e8289;--red2:#1d5c62;--gold:#cd903e;--card:light-dark(#fff,#1a2a2c);--line:light-dark(#e3dfd6,#2b3e40);--phone:light-dark(#fbfaf7,#0c1516)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--red);color:#fff;padding:28px max(5vw,16px) 90px}
+.hl{display:flex;align-items:center;gap:16px}.lg{flex:none;width:72px;height:72px;background:#fff;border-radius:50%;padding:4px}.lg img{display:block;width:100%;height:100%}header h1{font:700 clamp(32px,5vw,48px)/1.05 "Reem Kufi",sans-serif;margin:0 0 8px}
+header p{margin:0;max-width:62ch;opacity:.92}
+main{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:start;padding:0 max(5vw,16px) 56px;margin-top:-64px;max-width:1240px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+.phone{width:min(380px,100%);height:760px;margin-inline:auto;border-radius:44px;background:#111;padding:12px;box-shadow:0 30px 60px -20px rgba(10,50,55,.45)}
+.scr{direction:rtl;height:100%;border-radius:34px;overflow:hidden;background:var(--phone);display:flex;flex-direction:column;position:relative}
+.bar{display:flex;justify-content:space-between;padding:10px 22px 4px;font-size:13px;direction:ltr;color:var(--mute)}
+.view{flex:1;overflow-y:auto;padding:0 18px 18px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:8px 0 14px}
+.top h2{font:700 24px/1.1 "Reem Kufi",sans-serif;margin:0}
+.ic{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);display:grid;place-items:center;position:relative}
+.ic svg,.tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+.dot{position:absolute;top:8px;left:9px;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--card)}
+.hero{background:linear-gradient(160deg,var(--red),var(--red2));color:#fff;border-radius:22px;padding:18px;position:relative;overflow:hidden;margin-bottom:16px}
+.hero b{font:700 22px/1.2 "Reem Kufi",sans-serif;display:block}
+.hero span{opacity:.85;font-size:14px}
+.hero svg{position:absolute;left:-10px;bottom:-14px;width:130px;opacity:.9}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.stat{background:var(--card);border-radius:16px;padding:12px 14px}
+.stat b{font:700 26px/1 "Reem Kufi",sans-serif;color:var(--red)}
+.stat div{font-size:13px;color:var(--mute)}
+h3{font-size:16px;margin:4px 0 10px}
+.note{background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:10px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+.note i{grid-row:span 2;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:600;color:#fff}
+.note b{font-weight:600;font-size:15px}
+.note p{margin:0;font-size:14px;color:var(--mute)}
+.note small{grid-column:2;font-size:13px;color:var(--mute)}
+.note.new{box-shadow:inset -4px 0 0 var(--gold)}
+.k-urgent{background:#b3262e}.k-event{background:#c47f12}.k-news{background:var(--red)}.k-condol{background:#3b3b3b}
+.search{width:100%;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px;margin-bottom:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-size:14px;min-height:36px}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.mem{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);width:100%;background:none;border-inline:0;border-top:0;text-align:start}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-weight:600}
+.mem div{flex:1}.mem b{display:block;font-weight:600;font-size:15px}.mem span{font-size:13px;color:var(--mute)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--card);padding:6px 4px 14px}
+.tab{border:0;background:none;display:grid;justify-items:center;gap:2px;font-size:12px;color:var(--mute);min-height:48px}
+.tab.on{color:var(--red);font-weight:600}
+.btn{width:100%;height:50px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:600;font-size:16px}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
+.fld{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:10px 14px;font-size:16px}
+textarea.fld{min-height:90px;resize:vertical}
+.phonein{display:flex;gap:8px;direction:ltr}
+.phonein span{display:grid;place-items:center;padding:0 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.otp{display:flex;gap:10px;justify-content:center;direction:ltr;margin:18px 0}
+.otp input{width:56px;height:62px;text-align:center;font-size:26px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.login{display:flex;flex-direction:column;height:100%;padding:0 22px 26px}
+.login .art{flex:1;display:grid;place-items:center}
+.login .art img{width:100%;display:block}
+.login h2{font:700 30px/1.1 "Reem Kufi",sans-serif;margin:0 0 6px}
+.login p{color:var(--mute);margin:0 0 12px}
+.hint{font-size:13px;color:var(--mute);text-align:center;margin-top:10px}
+.link{border:0;background:none;color:var(--red);font-weight:600;min-height:44px}
+.sheet{position:absolute;inset:auto 0 0 0;background:var(--card);border-radius:26px 26px 0 0;padding:20px 20px 28px;box-shadow:0 -10px 40px rgba(0,0,0,.25);transform:translateY(105%);transition:transform .25s}
+.sheet.open{transform:none}
+.sheet .av{width:64px;height:64px;font-size:22px;margin:0 auto 8px}
+.sheet h4{text-align:center;margin:0;font-size:20px}
+.sheet .sub{text-align:center;color:var(--mute);font-size:14px;margin-bottom:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:absolute;top:34px;inset-inline:12px;background:#14262a;color:#fff;border-radius:18px;padding:12px 14px;font-size:14px;transform:translateY(-140%);transition:transform .3s;z-index:5}
+.toast.show{transform:none}
+.toast b{display:block;color:var(--gold)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:14px;padding:4px;margin-bottom:6px}
+.seg button{border:0;background:none;border-radius:10px;min-height:40px}
+.seg .on{background:var(--red);color:#fff}
+@media(prefers-reduced-motion:reduce){.sheet,.toast{transition:none}}
+aside{padding-top:84px}
+aside h2{font:700 28px/1.1 "Reem Kufi",sans-serif;margin:0 0 14px}
+.steps{display:grid;gap:10px;margin:0 0 28px;padding:0;list-style:none}
+.steps li{background:var(--card);border-radius:14px;padding:12px 16px;border-inline-start:6px solid var(--red)}
+.steps b{display:block}
+aside p.small{font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+<div class="hl"><div class="lg"><img src="logo.png" alt="قرن ظبي"></div><h1>Tribe app prototype</h1></div>
+<p>The first clickable version of the app (an early idea, kept for history): sign in with an SMS code, the member directory, announcements and an admin screen. Tap through it in the phone. Everything here is sample data, and no real SMS is sent.</p>
+</header>
+<main>
+<div class="phone"><div class="scr" id="scr">
+<div class="bar"><span>9:41</span><span>STC 5G</span></div>
+<div class="toast" id="toast"></div>
+<div id="app" style="flex:1;display:flex;flex-direction:column;min-height:0"></div>
+<div class="sheet" id="sheet"></div>
+</div></div>
+<aside>
+<h2>What works in this prototype</h2>
+<ul class="steps">
+<li><b>SMS sign-in</b>Enter any Saudi mobile number starting with 5, then the code 1234.</li>
+<li><b>Member directory</b>Search by name, filter by family branch, open a member to call or WhatsApp them.</li>
+<li><b>Announcements</b>Urgent notices, events, news and condolences, newest first, with unread marked in gold.</li>
+<li><b>Admin screen</b>Send an announcement to everyone, and it pops up on the phone as a push notification would. Add a new member to the directory.</li>
+</ul>
+<p class="small">All names and numbers here are made-up examples.</p>
+</aside>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I={
+home:'<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+users:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.5c2.6.2 4.5 2 5 5"/></svg>',
+bell:'<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
+gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>'
+};
+const LG='<img src="logo.png" alt="قرن ظبي">';
+const tent='<svg viewBox="0 0 140 90"><path d="M10 85 L70 20 L130 85Z" fill="#cd903e"/><path d="M70 20 L130 85 H90Z" fill="#a8722b"/><path d="M60 85 L70 55 L80 85Z" fill="#1d5c62"/><path d="M0 86 H140" stroke="#fff" stroke-opacity=".4" stroke-width="2"/></svg>';
+const branches=['الكل','آل محمد','آل سالم','آل ناصر','آل عبدالله'];
+let members=[
+{n:'محمد بن سعد',b:'آل محمد',city:'الرياض',p:'0555 010 201',role:'شيخ القبيلة'},
+{n:'عبدالرحمن بن فهد',b:'آل محمد',city:'الرياض',p:'0555 010 202',role:'مشرف الفرع'},
+{n:'سالم بن ناصر',b:'آل سالم',city:'القصيم',p:'0555 010 203',role:''},
+{n:'خالد بن سالم',b:'آل سالم',city:'جدة',p:'0555 010 204',role:''},
+{n:'ناصر بن علي',b:'آل ناصر',city:'حائل',p:'0555 010 205',role:'مشرف الفرع'},
+{n:'فيصل بن ناصر',b:'آل ناصر',city:'الدمام',p:'0555 010 206',role:''},
+{n:'عبدالله بن حمد',b:'آل عبدالله',city:'الرياض',p:'0555 010 207',role:''},
+{n:'تركي بن عبدالله',b:'آل عبدالله',city:'مكة',p:'0555 010 208',role:''},
+{n:'سعود بن محمد',b:'آل محمد',city:'الخرج',p:'0555 010 209',role:''},
+{n:'بندر بن خالد',b:'آل سالم',city:'الرياض',p:'0555 010 210',role:''}
+];
+const kinds={urgent:['عاجل','k-urgent','!'],event:['مناسبة','k-event','م'],news:['خبر','k-news','خ'],condol:['عزاء','k-condol','ع']};
+let notes=[
+{k:'event',t:'اجتماع القبيلة السنوي',d:'الجمعة بعد صلاة العصر في استراحة الفرع الشمالي.',at:'قبل ساعتين',nw:true},
+{k:'condol',t:'عزاء',d:'انتقل إلى رحمة الله والد الأخ فيصل بن ناصر. العزاء في منزله بالدمام.',at:'أمس',nw:true},
+{k:'news',t:'تحديث بيانات الأعضاء',d:'نرجو من الجميع التأكد من صحة أرقامهم في الدليل.',at:'قبل ٣ أيام',nw:false},
+{k:'event',t:'زواج تركي بن عبدالله',d:'الدعوة عامة، الخميس القادم في قاعة الفيصلية بمكة.',at:'قبل أسبوع',nw:false}
+];
+let S={scr:'phone',tab:'home',q:'',br:'الكل',ph:'',adm:'send'};
+const init=n=>n.split(' ')[0][0]+(n.split(' ')[2]||' ')[0];
+
+function render(){
+const a=$('#app');
+if(S.scr==='phone'){a.innerHTML=`<div class="login"><div class="art"><div style="width:190px">${LG}</div></div>
+<h2>قرن ظبي</h2><p>تطبيق أبناء القبيلة. سجّل دخولك برقم جوالك.</p>
+<label for="ph">رقم الجوال</label><div class="phonein"><span>+966</span><input id="ph" class="fld" inputmode="numeric" maxlength="9" placeholder="5X XXX XXXX" value="${esc(S.ph)}"></div>
+<p class="hint" id="err"></p><button class="btn" id="go">إرسال رمز التحقق</button></div>`;
+$('#go').onclick=()=>{const v=$('#ph').value.replace(/\D/g,'');if(!/^5\d{8}$/.test(v)){$('#err').textContent='أدخل رقماً سعودياً صحيحاً يبدأ بـ 5 (9 أرقام)';return}S.ph=v;S.scr='otp';render()};return}
+if(S.scr==='otp'){a.innerHTML=`<div class="login"><div class="art"><div style="width:130px">${LG}</div></div>
+<h2>رمز التحقق</h2><p>أرسلنا رمزاً من 4 أرقام إلى <span dir="ltr">+966 ${esc(S.ph)}</span></p>
+<div class="otp">${[0,1,2,3].map(i=>`<input id="o${i}" inputmode="numeric" maxlength="1" aria-label="رقم ${i+1}">`).join('')}</div>
+<p class="hint" id="err">للتجربة: الرمز 1234</p><button class="btn" id="ok">تأكيد</button>
+<button class="link" id="back">تغيير الرقم</button></div>`;
+const os=[0,1,2,3].map(i=>$('#o'+i));os[0].focus();
+os.forEach((o,i)=>{o.oninput=()=>{if(o.value&&os[i+1])os[i+1].focus();if(os.every(x=>x.value))check()};o.onkeydown=e=>{if(e.key==='Backspace'&&!o.value&&os[i-1])os[i-1].focus()}});
+function check(){if(os.map(x=>x.value).join('')==='1234'){S.scr='main';render();setTimeout(()=>toast('أهلاً بك','تم تسجيل الدخول بنجاح'),400)}else{$('#err').textContent='الرمز غير صحيح، حاول مرة أخرى';os.forEach(x=>x.value='');os[0].focus()}}
+$('#ok').onclick=check;$('#back').onclick=()=>{S.scr='phone';render()};return}
+const unread=notes.filter(n=>n.nw).length;
+const tabs=[['home','الرئيسية'],['users','الأعضاء'],['bell','الإشعارات'],['gear','الإدارة']];
+a.innerHTML=`<div class="view" id="v"></div><nav class="tabs">${tabs.map(([k,l])=>`<button class="tab ${S.tab===k?'on':''}" data-t="${k}">${I[k]}${l}</button>`).join('')}</nav>`;
+a.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;if(S.tab==='bell')setTimeout(()=>{notes.forEach(n=>n.nw=false)},50);render()});
+const v=$('#v');
+const noteHTML=n=>{const k=kinds[n.k];return `<div class="note ${n.nw?'new':''}"><i class="${k[1]}">${k[2]}</i><b>${esc(n.t)}</b><p>${esc(n.d)}</p><small>${k[0]} · ${esc(n.at)}</small></div>`};
+if(S.tab==='home'){v.innerHTML=`<div class="top"><h2>مرحباً، أبو سعد</h2><button class="ic" id="tb" aria-label="الإشعارات">${I.bell}${unread?'<span class="dot"></span>':''}</button></div>
+<div class="hero"><b>اجتماع القبيلة السنوي</b><span>الجمعة · بعد صلاة العصر</span>${tent}</div>
+<div class="stats"><div class="stat"><b>${members.length}</b><div>عضو في الدليل</div></div><div class="stat"><b>${unread}</b><div>إشعار جديد</div></div></div>
+<h3>آخر الإعلانات</h3>${notes.slice(0,3).map(noteHTML).join('')}`;
+$('#tb').onclick=()=>{S.tab='bell';notes.forEach(n=>n.nw=false);render()}}
+if(S.tab==='bell'){v.innerHTML=`<div class="top"><h2>الإشعارات</h2></div>${notes.map(noteHTML).join('')}`}
+if(S.tab==='users'){v.innerHTML=`<div class="top"><h2>دليل الأعضاء</h2></div>
+<input id="q" class="search" type="search" placeholder="ابحث بالاسم أو المدينة" value="${esc(S.q)}">
+<div class="chips">${branches.map(b=>`<button class="chip ${S.br===b?'on':''}" data-b="${esc(b)}">${esc(b)}</button>`).join('')}</div><div id="list"></div>`;
+const draw=()=>{const q=S.q.trim();const l=members.filter(m=>(S.br==='الكل'||m.b===S.br)&&(!q||m.n.includes(q)||m.city.includes(q)));
+$('#list').innerHTML=l.length?l.map(m=>`<button class="mem" data-i="${members.indexOf(m)}"><span class="av">${esc(init(m.n))}</span><div><b>${esc(m.n)}</b><span>${esc(m.b)} · ${esc(m.city)}${m.role?' · '+esc(m.role):''}</span></div></button>`).join(''):'<p class="hint">لا توجد نتائج</p>';
+$('#list').querySelectorAll('.mem').forEach(b=>b.onclick=()=>sheet(members[b.dataset.i]))};
+draw();$('#q').oninput=e=>{S.q=e.target.value;draw()};
+v.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{S.br=c.dataset.b;v.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));draw()})}
+if(S.tab==='gear'){v.innerHTML=`<div class="top"><h2>لوحة الإدارة</h2></div>
+<div class="seg"><button id="s1" class="${S.adm==='send'?'on':''}">إرسال إشعار</button><button id="s2" class="${S.adm==='add'?'on':''}">إضافة عضو</button></div><div id="f"></div>`;
+$('#s1').onclick=()=>{S.adm='send';render()};$('#s2').onclick=()=>{S.adm='add';render()};
+const f=$('#f');
+if(S.adm==='send'){f.innerHTML=`<label for="nk">النوع</label><select id="nk" class="fld">${Object.entries(kinds).map(([k,x])=>`<option value="${k}">${x[0]}</option>`).join('')}</select>
+<label for="nt">العنوان</label><input id="nt" class="fld" value="تذكير بموعد الاجتماع">
+<label for="nd">النص</label><textarea id="nd" class="fld">نذكّركم باجتماع القبيلة يوم الجمعة بعد العصر. حضوركم يسعدنا.</textarea>
+<label for="na">إلى</label><select id="na" class="fld">${branches.map(b=>`<option>${b==='الكل'?'جميع الأعضاء':esc(b)}</option>`).join('')}</select>
+<p></p><button class="btn" id="send">إرسال الآن</button>`;
+$('#send').onclick=()=>{const t=$('#nt').value.trim(),d=$('#nd').value.trim();if(!t)return;notes.unshift({k:$('#nk').value,t,d,at:'الآن',nw:true});toast(t,d);$('#nt').value='';$('#nd').value=''}}
+else{f.innerHTML=`<label for="mn">الاسم الكامل</label><input id="mn" class="fld" placeholder="مثال: سلطان بن فيصل">
+<label for="mb">الفرع</label><select id="mb" class="fld">${branches.slice(1).map(b=>`<option>${esc(b)}</option>`).join('')}</select>
+<label for="mc">المدينة</label><input id="mc" class="fld" placeholder="الرياض">
+<label for="mp">رقم الجوال</label><input id="mp" class="fld" inputmode="numeric" dir="ltr" placeholder="05XX XXX XXXX">
+<p class="hint" id="mm">العضو يستطيع الدخول برقمه فور إضافته</p><button class="btn" id="add">إضافة إلى الدليل</button>`;
+$('#add').onclick=()=>{const n=$('#mn').value.trim(),p=$('#mp').value.trim();if(n.split(' ').length<2||!p){$('#mm').textContent='اكتب الاسم الثنائي ورقم الجوال';return}members.push({n,b:$('#mb').value,city:$('#mc').value.trim()||'—',p,role:''});$('#mm').textContent='تمت إضافة '+n+' ✓';$('#mn').value='';$('#mp').value=''}}}
+}
+function sheet(m){const s=$('#sheet');s.innerHTML=`<span class="av">${esc(init(m.n))}</span><h4>${esc(m.n)}</h4><div class="sub">${esc(m.b)} · ${esc(m.city)}${m.role?' · '+esc(m.role):''}<br><span dir="ltr">${esc(m.p)}</span></div>
+<div class="row2"><button class="btn" id="call">اتصال</button><button class="btn ghost" id="wa">واتساب</button></div><p></p><button class="btn ghost" id="cl">إغلاق</button>`;
+s.classList.add('open');$('#cl').onclick=()=>s.classList.remove('open');
+$('#call').onclick=()=>toast('اتصال','في التطبيق الحقيقي يفتح الاتصال بـ '+m.p);$('#wa').onclick=()=>toast('واتساب','في التطبيق الحقيقي تفتح محادثة واتساب')}
+let tt;function toast(t,d){const e=$('#toast');e.innerHTML=`<b>${esc(t)}</b>${esc(d)}`;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),3200);if(S.scr==='main'&&S.tab!=='gear')render()}
+render();
+}
+</script>
+</body>
+</html>

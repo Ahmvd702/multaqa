@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نموذج تطبيق ملتقى اهالي قرن ظبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1a1b;--ink:#eef3f2;--mute:#a9bcbd;--teal:#2e8289;--teal2:#1d5c62;--gold:#cd903e;--card:#1a2a2c;--card2:#223436;--line:#2b3e40;--phone:#0c1516}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--teal);color:#fff;padding:28px max(5vw,16px) 90px}
+.hl{display:flex;align-items:center;gap:16px}
+.lg{flex:none;width:76px;height:76px;background:#fff;border-radius:50%;padding:5px}
+.lg img,.toast i img,#app img{display:block;width:100%;height:100%}
+header h1{font-weight:700;font-size:clamp(26px,4vw,40px);line-height:1.2;margin:0 0 6px}
+header p{margin:0;max-width:70ch;opacity:.95}
+main{display:grid;grid-template-columns:390px minmax(0,1fr);gap:44px;align-items:start;padding:0 max(5vw,16px) 56px;margin-top:-64px;max-width:1240px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.phone{width:390px;max-width:100%;height:800px;margin-inline:auto;border-radius:46px;background:#060b0c;padding:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 1px #2b3e40}
+.scr{height:100%;border-radius:36px;overflow:hidden;background:var(--phone);display:flex;flex-direction:column;position:relative}
+.bar{display:flex;justify-content:space-between;padding:10px 24px 2px;font-size:13px;direction:ltr;color:var(--mute)}
+#app{flex:1;display:flex;flex-direction:column;min-height:0}
+.view{flex:1;overflow-y:auto;padding:4px 16px 18px;scrollbar-width:none}.view::-webkit-scrollbar{display:none}
+.top{display:flex;align-items:center;gap:10px;padding:10px 0 14px}
+.top h2{font-size:22px;line-height:1.3;margin:0;flex:1}
+.ic{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);display:grid;place-items:center;position:relative;color:var(--ink)}
+.ic svg,.tab svg,.s svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+.dot{position:absolute;top:9px;left:10px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.hello{font-size:13px;color:var(--mute)}
+.hero{background:linear-gradient(160deg,#35939a,var(--teal2));color:#fff;border-radius:22px;padding:18px;margin-bottom:14px}
+.hero .k{font-size:13px;color:#f3e3c9}
+.hero h3{font-size:24px;margin:0;line-height:1.3}
+.hero .d{font-size:14px;opacity:.92}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0;direction:rtl}
+.cd div{background:rgba(0,0,0,.2);border-radius:12px;padding:8px 2px;text-align:center}
+.cd b{font-size:22px;line-height:1;color:#f6cf8e;display:block;font-variant-numeric:tabular-nums}
+.cd span{font-size:11px;opacity:.9}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{width:100%;min-height:48px;border:0;border-radius:14px;background:var(--teal);color:#fff;font-weight:600;font-size:15px}
+.btn.gold{background:var(--gold);color:#1b1205}
+.btn.soft{background:rgba(0,0,0,.22);color:#fff}
+.btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.45}
+.cnt{display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,.2);border-radius:14px;padding:8px 12px;margin-bottom:10px;font-size:14px}
+.cnt .pm{display:flex;align-items:center;gap:10px}
+.cnt button{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:18px}
+.small{font-size:12px;opacity:.9;margin-top:10px}
+.card{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:12px;margin-bottom:12px;border:0;width:100%;text-align:start;color:var(--ink)}
+.card .tx{flex:1;min-width:0}
+.card b{display:block;font-size:16px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card span{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card em{display:block;font-style:normal;font-size:12px;color:var(--gold)}
+.thumb{flex:none;width:92px;height:60px;border-radius:12px;display:grid;place-items:center}
+.card .num,.num{flex:none;font-size:16px;color:#1b1205;overflow:visible;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#1b1205;display:grid;place-items:center;font-weight:700}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 10px}
+.sec h4{margin:0;font-size:17px}.sec button{border:0;background:none;color:var(--gold);font-size:13px;min-height:36px}
+.note{background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:10px;border:0;width:100%;text-align:start;color:var(--ink);display:block}
+.note .h{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.pill{font-size:12px;padding:1px 10px;border-radius:99px;font-weight:600}
+.p-mtq{background:#1d5c62;color:#d6efef}.p-wed{background:#4a3517;color:#f6cf8e}.p-con{background:#33393a;color:#dfe5e5}.p-urg{background:#5a2226;color:#ffd5d7}.p-news{background:#24393b;color:#cfe2e2}
+.note time{font-size:12px;color:var(--mute)}
+.note b{display:block;font-size:15px}
+.note p{margin:2px 0 0;font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.note.new{box-shadow:inset -4px 0 0 var(--gold)}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:#132123;padding:6px 2px 16px}
+.tab{border:0;background:none;display:grid;justify-items:center;gap:1px;font-size:11px;color:var(--mute);min-height:50px}
+.tab.on{color:var(--gold);font-weight:600}
+.search{width:100%;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:15px;margin-bottom:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 14px;font-size:14px;min-height:38px;color:var(--ink)}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.mem{display:flex;align-items:center;gap:12px;padding:10px 0;border:0;border-bottom:1px solid var(--line);width:100%;background:none;text-align:start;color:var(--ink)}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--teal2);color:#fff;display:grid;place-items:center;font-weight:600}
+.mem .tx{flex:1}.mem b{display:block;font-weight:600;font-size:15px}.mem span{font-size:13px;color:var(--mute)}
+.mem .ph{direction:ltr;font-size:13px;color:var(--mute)}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
+.fld{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:10px 14px;font-size:15px}
+textarea.fld{min-height:96px;resize:vertical}
+.phonein{display:flex;gap:8px;direction:ltr}
+.phonein span{display:grid;place-items:center;padding:0 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.otp{display:flex;gap:10px;justify-content:center;direction:ltr;margin:16px 0}
+.otp input{width:58px;height:62px;text-align:center;font-size:26px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.login{display:flex;flex-direction:column;height:100%;padding:0 22px 22px;overflow-y:auto}
+.login .art{flex:1;display:grid;place-items:center;min-height:200px}
+#app .login .art>img{width:170px;height:170px}
+.login h2{font-size:24px;line-height:1.3;margin:0 0 4px}
+.login p{color:var(--mute);margin:0 0 6px;font-size:14px}
+.tg{display:flex;align-items:center;gap:12px;background:#17303a;border:1px solid #23506a;border-radius:16px;padding:12px;width:100%;text-align:start;color:var(--ink);margin-top:4px}
+.tg i{flex:none;width:42px;height:42px;border-radius:50%;background:#2aabee;display:grid;place-items:center}
+.tg b{display:block;font-size:15px}.tg span{font-size:12px;color:var(--mute)}
+.links{display:flex;justify-content:center;gap:18px;margin-top:10px}
+.lnk{border:0;background:none;color:var(--gold);font-size:14px;min-height:44px}
+.hint{font-size:12px;color:var(--mute);text-align:center;margin-top:6px}
+.sheet{position:absolute;inset:auto 0 0 0;background:var(--card);border-radius:26px 26px 0 0;padding:18px 18px 26px;box-shadow:0 -10px 40px rgba(0,0,0,.45);transform:translateY(105%);transition:transform .25s;max-height:80%;overflow-y:auto;z-index:4}
+.sheet.open{transform:none}
+.shade{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:3}.shade.open{opacity:1;pointer-events:auto}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.sheet .av{width:64px;height:64px;font-size:22px;margin:0 auto 8px}
+.sheet h4{text-align:center;margin:0;font-size:19px}
+.sheet .sub{text-align:center;color:var(--mute);font-size:14px;margin-bottom:14px}
+.big{width:100%;aspect-ratio:16/9;border-radius:16px;border:0;background:linear-gradient(150deg,#35939a,#14262a);display:grid;place-items:center;position:relative;margin-bottom:12px;color:#fff}
+.big small{position:absolute;bottom:10px;right:12px;font-weight:600;font-size:13px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.info div{background:var(--card);border-radius:14px;padding:8px 12px;font-weight:600;font-size:14px}.info span{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vid{border:0;background:none;padding:0;text-align:start;color:var(--ink)}.vid div{aspect-ratio:16/9;border-radius:12px;display:grid;place-items:center;margin-bottom:6px}.vid span{font-size:13px;font-weight:600}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
+.stat{background:var(--card);border-radius:14px;padding:10px 8px;text-align:center}.stat b{display:block;font-size:22px;color:var(--gold);line-height:1.2}.stat span{font-size:12px;color:var(--mute)}
+.req{background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.req .h{display:flex;justify-content:space-between;align-items:center}.req b{font-size:15px}.req p{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.st{font-size:12px;padding:1px 10px;border-radius:99px}.st-new{background:#24393b;color:#cfe2e2}.st-ok{background:#1f4a2c;color:#c8f0d4}.st-wait{background:#4a3517;color:#f6cf8e}
+.adm{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.adm button{background:var(--card);border:0;border-radius:16px;padding:14px 12px;text-align:start;color:var(--ink);min-height:84px}
+.adm b{display:block;font-size:15px}.adm span{font-size:12px;color:var(--mute)}
+.kinds{display:flex;gap:8px;flex-wrap:wrap}
+.toast{position:absolute;top:30px;inset-inline:10px;background:#1e2e30;color:#fff;border-radius:18px;padding:10px 14px;font-size:13px;transform:translateY(-160%);transition:transform .3s;z-index:6;box-shadow:0 10px 30px rgba(0,0,0,.4);display:flex;gap:10px;align-items:center}
+.toast.show{transform:none}
+.toast i{flex:none;width:34px;height:34px;border-radius:9px;background:#fff;padding:2px}
+.toast b{display:block;color:var(--gold);font-size:13px}
+@media(prefers-reduced-motion:reduce){.sheet,.toast,.shade{transition:none}}
+aside{padding-top:84px}
+aside h2{font-size:24px;margin:0 0 12px}
+.steps{display:grid;gap:10px;margin:0 0 26px;padding:0;list-style:none;counter-reset:s}
+.steps li{background:var(--card);border-radius:14px;padding:12px 16px;border-inline-start:5px solid var(--gold)}
+.steps b{display:block;color:#fff}
+.steps span{color:#c9d6d6;font-size:15px}
+.try{background:#132123;border:1px dashed var(--line);border-radius:14px;padding:12px 16px;margin-bottom:22px}
+.try b{color:var(--gold)}
+aside p.small2{font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<template id="logo"><img src="logo.png" alt="قرن ظبي"></template>
+<header>
+<div class="hl"><div class="lg" id="hlogo"></div><div><h1>ملتقى اهالي قرن ظبي بالرياض</h1>
+<p>نموذج تجريبي لتطبيق الملتقى: جرّب التطبيق من الجوال على اليسار كأنه جوالك. كل الأسماء والأرقام والأخبار هنا أمثلة للعرض فقط.</p></div></div>
+</header>
+<main>
+<div class="phone"><div class="scr" id="scr">
+<div class="bar"><span>9:41</span><span>STC 5G</span></div>
+<div class="toast" id="toast"></div>
+<div id="app"></div>
+<div class="shade" id="shade"></div>
+<div class="sheet" id="sheet"></div>
+</div></div>
+<aside>
+<div class="try"><b>طريقة التجربة:</b> للدخول كمالك (مع صفحة الإدارة) استخدم <b>0555555555</b>، أو أي رقم آخر يبدأ بـ 05 للدخول كعضو. الرمز <b>1234</b>. للخروج: اضغط «حسابي» أعلى الرئيسية ثم «تسجيل الخروج».</div>
+<h2>ماذا يقدّم التطبيق؟</h2>
+<ul class="steps">
+<li><b>دخول برقم الجوال</b><span>يصل رمز الدخول عبر بوت تيليجرام الخاص بالملتقى، مجاناً. فقط الأرقام المسجّلة في قائمة الأعضاء تستطيع الدخول.</span></li>
+<li><b>الملتقى القادم</b><span>في الرئيسية: الملتقى السادس مع عدّاد تنازلي، وزر «سأحضر» مع عدد المرافقين، حتى يعرف المنظمون العدد المتوقع.</span></li>
+<li><b>تاريخ الملتقى</b><span>الملتقيات السابقة بالترتيب، ولكل ملتقى صفحة فيها المكان والمضيف والحضور ومقاطع يوتيوب.</span></li>
+<li><b>الأخبار والإشعارات</b><span>أخبار الملتقى والزواجات والتعازي تصل إشعاراً فورياً على الجوال، وأرقام الجوال في الخبر قابلة للضغط.</span></li>
+<li><b>دليل الأعضاء</b><span>بحث بالاسم وتصفية حسب الفرع، والاتصال أو مراسلة واتساب بضغطة.</span></li>
+<li><b>الطلبات</b><span>العضو يرسل طلباً: تعديل اسم، إعلان مناسبة، أو دعم فني، ويتابع حالته.</span></li>
+<li><b>الإدارة</b><span>للمالك والمشرفين: إرسال خبر لكل الأعضاء، إضافة الأعضاء، الرد على الطلبات، وإدارة صفحات الملتقيات.</span></li>
+</ul>
+<p class="small2">التطبيق يعمل على الآيفون والأندرويد، ويتبع وضع الجوال الليلي أو النهاري. الإطلاق المخطط له في الملتقى السادس بإذن الله.</p>
+</aside>
+</main>
+<script>
+const LOGO=document.getElementById('logo').innerHTML;document.getElementById('hlogo').innerHTML=LOGO;
+const IC={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',mtq:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',mem:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.6 5.2"/>',req:'<path d="M5 4h14v16l-7-4-7 4z"/>',adm:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',bk:'<path d="M9 6l6 6-6 6"/>',call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',chat:'<path d="M4 20l1.5-4A8 8 0 1 1 9 19z"/>',plus:'<path d="M12 5v14M5 12h14"/>',pin:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const PLAY=(s=40)=>`<svg viewBox="0 0 24 24" aria-hidden="true" style="width:${s}px;height:${s}px"><circle cx="12" cy="12" r="11" fill="#0c1516" opacity=".7"/><path d="M10 8v8l6-4z" fill="#fff"/></svg>`;
+const TG='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px"><path d="M3.5 11.3l15.6-6c.7-.3 1.4.2 1.2 1.2l-2.7 12.6c-.2.9-.7 1.1-1.5.7l-4-3-2 1.9c-.2.2-.4.4-.8.4l.3-4.1 7.4-6.7c.3-.3-.1-.4-.5-.2l-9.2 5.8-4-1.2c-.9-.3-.9-.9.2-1.4z" fill="#fff"/></svg>';
+const N=['','الأول','الثاني','الثالث','الرابع','الخامس','السادس'];
+const MEET=[null,
+{y:'1441هـ · 2019',p:'استراحة في شمال الرياض',h:'مثال: أسرة آل عالي',a:'120',c:3,g:'#3b5d4a'},
+{y:'1442هـ · 2021',p:'قاعة مناسبات، الرياض',h:'مثال: أسرة آل محمد',a:'160',c:4,g:'#4a3a5d'},
+{y:'1443هـ · 2022',p:'مخيم في الثمامة',h:'مثال: أسرة آل ناصر',a:'210',c:5,g:'#5d4a3a'},
+{y:'1445هـ · 2023',p:'قاعة مناسبات، الرياض',h:'مثال: أسرة آل سالم',a:'260',c:4,g:'#3a4f5d'},
+{y:'1446هـ · 2025',p:'قاعة مناسبات، شرق الرياض',h:'مثال: أسرة آل عبدالله',a:'310',c:6,g:'#1d5c62'}];
+const BR=['الكل','آل عالي','آل محمد','آل ناصر','آل سالم','آل عبدالله'];
+const MEMBERS=[['صالح بن علي','آل عالي','0555555555','المالك'],['عبدالله بن محمد','آل محمد','0501234567'],['سعد بن ناصر','آل ناصر','0532223344'],['خالد بن سالم','آل سالم','0544445566'],['فهد بن عبدالله','آل عبدالله','0567778899','مشرف'],['محمد بن سعد','آل عالي','0598887766'],['ناصر بن فهد','آل ناصر','0511112233'],['سالم بن خالد','آل سالم','0523334455'],['علي بن صالح','آل عالي','0576665544'],['تركي بن محمد','آل محمد','0589990011']];
+let NEWS=[
+{k:'mtq',kl:'الملتقى',t:'بدء التسجيل لحضور الملتقى السادس',b:'نتشرف بدعوتكم لحضور الملتقى السادس يوم الخميس 26 مارس 2027. سجّل حضورك وعدد مرافقيك من بطاقة الملتقى في الرئيسية.\nللاستفسار: أبو فهد 0567778899',ti:'قبل ساعتين',n:1},
+{k:'wed',kl:'زواج',t:'دعوة زواج (مثال)',b:'يتشرف فلان بن فلان بدعوتكم لحضور حفل زواج ابنه، وذلك مساء الخميس القادم.\nالموقع على الخريطة مرفق.',ti:'أمس',n:1},
+{k:'con',kl:'تعزية',t:'كُلُّ نفسٍ ذائقةُ الموت (مثال)',b:'انتقل إلى رحمة الله فلان بن فلان. الصلاة عليه بعد صلاة العصر.\nللتواصل: 0501234567',ti:'قبل 3 أيام'},
+{k:'news',kl:'خبر',t:'تحديث دليل الأعضاء',b:'تمت إضافة أعضاء جدد إلى الدليل. إن كان رقمك غير مسجل، أرسل طلباً من صفحة الطلبات.',ti:'الأسبوع الماضي'}];
+const REQS=[{t:'إعلان مناسبة: زواج',d:'أُرسل قبل يومين',s:'ok',sl:'تم النشر'},{t:'تعديل الاسم',d:'أُرسل اليوم',s:'wait',sl:'قيد المراجعة'}];
+const S={v:'login',ph:'',code:'',going:false,g:0,m:5,br:'الكل',q:'',kind:'mtq'};
+const target=new Date('2027-03-26T17:00:00+03:00');
+function cd(){const d=Math.max(0,target-new Date());return[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60]}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=p=>'+966 '+p.slice(1,3)+' '+p.slice(3,6)+' '+p.slice(6);
+const link=t=>esc(t).replace(/05\d{8}/g,m=>`<a href="#" data-call="${m}" style="color:var(--gold)">${m}</a>`).replace(/\n/g,'<br>');
+function tabs(){const on=v=>S.v===v||(v==='hist'&&S.v==='meet');const T=[['home','الرئيسية','home'],['hist','الملتقى','mtq'],['mem','الأعضاء','mem'],['req','الطلبات','req']];if(S.ph==='0555555555')T.push(['adm','الإدارة','adm']);return `<nav class="tabs" style="grid-template-columns:repeat(${T.length},1fr)">${T.map(([v,l,i])=>`<button class="tab ${on(v)?'on':''}" data-go="${v}">${svg(i)}${l}</button>`).join('')}</nav>`}
+function login(){return `<div class="login"><div class="art">${LOGO}</div><h2>ملتقى اهالي قرن ظبي بالرياض</h2><p>سجّل دخولك برقم جوالك المسجّل في الملتقى.</p>
+<label for="ph">رقم الجوال</label><div class="phonein"><span>+966</span><input id="ph" class="fld" inputmode="numeric" maxlength="10" placeholder="05XXXXXXXX" value="${esc(S.ph)}"></div>
+<div style="height:12px"></div><button class="btn" data-a="send" id="send" ${/^05\d{8}$/.test(S.ph)?'':'disabled'}>إرسال رمز الدخول</button><div class="hint">للتجربة: 0555555555 للمالك، أو أي رقم آخر يبدأ بـ 05 كعضو</div></div>`}
+function code(){return `<div class="login"><div class="art" style="min-height:140px"><div style="width:110px;height:110px">${LOGO}</div></div><h2 style="text-align:center">أدخل رمز الدخول</h2><p style="text-align:center">أرسلنا الرمز إلى <b style="direction:ltr;display:inline-block;color:var(--ink)">${fmt(S.ph)}</b></p>
+<div class="otp">${[0,1,2,3].map(i=>`<input inputmode="numeric" maxlength="1" aria-label="رقم ${i+1}" data-o="${i}" value="${S.code[i]||''}">`).join('')}</div>
+<button class="tg" data-a="tg"><i>${TG}</i><div><b>استلم الرمز عبر تيليجرام</b><span>افتح بوت الملتقى، ثم «ابدأ» و«مشاركة رقمي»</span></div></button>
+<div class="links"><button class="lnk" data-a="resend">إعادة الإرسال</button><button class="lnk" data-a="change">تغيير الرقم</button></div><div class="hint">للتجربة: الرمز 1234</div></div>`}
+function home(){const[d,h,m,s]=cd();const tot=140+(S.going?1+S.g:0);
+return `<div class="view"><div class="top"><div style="flex:1"><div class="hello">مساء الخير</div><h2 style="font-size:19px">ملتقى اهالي قرن ظبي بالرياض</h2></div><button data-a="me" style="flex:none;height:44px;border-radius:22px;border:0;background:var(--card);color:var(--ink);display:flex;align-items:center;gap:6px;padding:0 14px;font-weight:600;font-size:14px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-7 8-7s7 2.5 8 7"/></svg>حسابي</button><button class="ic" aria-label="الإشعارات" data-go="news">${svg('bell')}<i class="dot"></i></button></div>
+<div class="hero"><div class="k">الملتقى القادم</div><h3>الملتقى السادس</h3><div class="d">الخميس 26 مارس 2027 · الرياض</div>
+<div class="cd" id="cd">${cdh(d,h,m,s)}</div>
+${S.going?`<div class="cnt"><span>تم تسجيل حضورك. المرافقين:</span><span class="pm"><button data-a="p" aria-label="زيادة">+</button><b>${S.g}</b><button data-a="m" aria-label="إنقاص">−</button></span></div>`:''}
+<div class="row2"><button class="btn gold" data-a="go">${S.going?'إلغاء الحضور':'سأحضر بإذن الله'}</button><button class="btn soft" data-go="hist">تاريخ الملتقى</button></div>
+<div class="small">سجّل حضوره حتى الآن: ${tot} شخص</div></div>
+<button class="card" data-go="hist"><div class="thumb" style="background:#4a3517;color:var(--gold)">${PLAY(34)}</div><div class="tx"><b>تاريخ الملتقى</b><span>5 ملتقيات سابقة، مع المقاطع</span></div><span style="color:var(--mute);width:20px">${svg('bk').replace('<svg','<svg style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;transform:scaleX(-1)"')}</span></button>
+<div class="sec"><h4>آخر الأخبار</h4><button data-go="news">عرض الكل</button></div>${NEWS.slice(0,3).map(noteH).join('')}</div>${tabs()}`}
+const cdh=(d,h,m,s)=>`<div><b>${d}</b><span>يوم</span></div><div><b>${h}</b><span>ساعة</span></div><div><b>${m}</b><span>دقيقة</span></div><div><b>${s}</b><span>ثانية</span></div>`;
+const noteH=(n,i)=>`<button class="note ${n.n?'new':''}" data-n="${NEWS.indexOf(n)}"><div class="h"><span class="pill p-${n.k}">${n.kl}</span><time>${n.ti}</time></div><b>${esc(n.t)}</b><p>${esc(n.b)}</p></button>`;
+function news(){return `<div class="view"><div class="top"><button class="ic" data-go="home" aria-label="رجوع">${svg('bk')}</button><h2>الأخبار</h2></div>${NEWS.map(noteH).join('')}</div>${tabs()}`}
+function hist(){let c='';for(let i=5;i>=1;i--){const x=MEET[i];c+=`<button class="card" data-meet="${i}"><span class="num">${i}</span><div class="tx"><b>الملتقى ${N[i]}</b><span>${x.y} · ${x.p}</span><em>${x.c} مقاطع · ${x.a} حاضر</em></div><div class="thumb" style="background:linear-gradient(150deg,${x.g},#14262a)">${PLAY(30)}</div></button>`}
+return `<div class="view"><div class="top"><h2>تاريخ الملتقى</h2></div>
+<div class="stats"><div class="stat"><b>5</b><span>ملتقيات</span></div><div class="stat"><b>22</b><span>مقطع</span></div><div class="stat"><b>2019</b><span>أول ملتقى</span></div></div>
+<button class="hero" data-go="home" style="border:0;width:100%;text-align:start;display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div class="k">القادم</div><h3 style="font-size:20px">الملتقى السادس</h3><div class="d">26 مارس 2027 · الرياض</div></div><div style="text-align:center"><b style="font-size:28px;color:#f6cf8e;display:block;line-height:1">${cd()[0]}</b><span style="font-size:12px">يوم</span></div></button>${c}</div>${tabs()}`}
+function meet(){const i=S.m,x=MEET[i];const v=['كلمة الافتتاح','قصيدة الملتقى','تكريم الضيوف','لقطات من الملتقى'].map(t=>`<button class="vid" data-yt><div style="background:linear-gradient(150deg,${x.g},#14262a)">${PLAY(34)}</div><span>${t}</span></button>`).join('');
+return `<div class="view"><div class="top"><button class="ic" data-go="hist" aria-label="رجوع">${svg('bk')}</button><h2>الملتقى ${N[i]}</h2></div>
+<button class="big" data-yt style="background:linear-gradient(150deg,${x.g},#0c1516)">${PLAY(62)}<small>المقطع الكامل للملتقى</small></button>
+<div class="info"><div><span>التاريخ</span>${x.y}</div><div><span>المكان</span>${x.p}</div><div><span>المضيف</span>${x.h}</div><div><span>الحضور</span>${x.a} شخص</div></div>
+<p style="color:#c9d6d6;font-size:14px;margin:0 0 14px">نبذة مثال: اجتمع أهالي قرن ظبي في الرياض، وتخلل الملتقى كلمة ترحيبية، وقصائد، وتكريم لكبار السن والمنظمين.</p>
+<div class="sec"><h4>المقاطع</h4></div><div class="vids">${v}</div></div>${tabs()}`}
+function mem(){const q=S.q.trim();const L=MEMBERS.filter(m=>(S.br==='الكل'||m[1]===S.br)&&(!q||m[0].includes(q)||m[2].includes(q)));
+return `<div class="view"><div class="top"><h2>دليل الأعضاء</h2><span style="color:var(--mute);font-size:13px">${MEMBERS.length} عضو</span></div>
+<input class="search" id="q" placeholder="ابحث بالاسم أو الرقم" value="${esc(S.q)}" aria-label="بحث">
+<div class="chips">${BR.map(b=>`<button class="chip ${S.br===b?'on':''}" data-br="${b}">${b}</button>`).join('')}</div>
+<div id="ml">${L.map(m=>`<button class="mem" data-mem="${MEMBERS.indexOf(m)}"><span class="av">${m[0][0]}</span><div class="tx"><b>${m[0]}</b><span>${m[1]} · الرياض</span></div><span class="ph">${fmt(m[2])}</span></button>`).join('')||'<p style="color:var(--mute);text-align:center">لا توجد نتائج</p>'}</div></div>${tabs()}`}
+function req(){return `<div class="view"><div class="top"><h2>طلباتي</h2></div><button class="btn" data-a="newreq" style="margin-bottom:14px">+ طلب جديد</button>
+${REQS.map(r=>`<div class="req"><div class="h"><b>${r.t}</b><span class="st st-${r.s}">${r.sl}</span></div><p>${r.d}</p></div>`).join('')}
+<p style="color:var(--mute);font-size:13px">أنواع الطلبات: تعديل الاسم، إعلان مناسبة (زواج، عزاء، أخرى)، دعم فني.</p></div>${tabs()}`}
+function adm(){return `<div class="view"><div class="top"><h2>الإدارة</h2><span class="pill p-mtq">المالك</span></div>
+<div class="adm"><button data-a="compose"><b>إرسال خبر</b><span>يصل إشعاراً لكل الأعضاء</span></button><button data-go="mem"><b>الأعضاء</b><span>${MEMBERS.length} عضو · إضافة وتعديل</span></button><button data-go="req"><b>الطلبات</b><span>2 جديدة</span></button><button data-go="hist"><b>الملتقيات</b><span>إضافة ملتقى ومقاطع يوتيوب</span></button></div>
+<div class="sec"><h4>حضور الملتقى السادس</h4></div><div class="stats"><div class="stat"><b>${140+(S.going?1+S.g:0)}</b><span>سيحضر</span></div><div class="stat"><b>12</b><span>اعتذر</span></div><div class="stat"><b>548</b><span>لم يرد</span></div></div>
+<div class="sec"><h4>آخر إشعار</h4></div><div class="req"><div class="h"><b>بدء التسجيل للملتقى السادس</b><span class="st st-ok">وصل 98%</span></div><p>أُرسل إلى 700 عضو · قبل ساعتين</p></div><button class="btn ghost" data-a="out" style="margin-top:8px;color:#ffb4b8">تسجيل الخروج</button></div>${tabs()}`}
+const SC={login,code,home,news,hist,meet,mem,req,adm};
+function R(keep){const app=document.getElementById('app');app.innerHTML=SC[S.v]();if(!keep){const v=app.querySelector('.view');if(v)v.scrollTop=0}}
+function toast(t,b){const e=document.getElementById('toast');e.innerHTML=`<i>${LOGO}</i><div><b>${t}</b>${b}</div>`;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2800)}
+function sheet(h){document.getElementById('sheet').innerHTML='<div class="grab"></div>'+h;document.getElementById('sheet').classList.add('open');document.getElementById('shade').classList.add('open')}
+function close(){document.getElementById('sheet').classList.remove('open');document.getElementById('shade').classList.remove('open')}
+document.getElementById('shade').onclick=close;
+const scr=document.getElementById('scr');
+scr.addEventListener('input',e=>{const t=e.target;
+if(t.id==='ph'){t.value=t.value.replace(/\D/g,'').slice(0,10);S.ph=t.value;document.getElementById('send').disabled=!/^05\d{8}$/.test(S.ph)}
+if(t.dataset.o!==undefined){t.value=t.value.replace(/\D/g,'').slice(0,1);const i=+t.dataset.o;let c=(S.code+'    ').split('').slice(0,4);c[i]=t.value||' ';S.code=c.join('').trimEnd();if(t.value&&i<3)scr.querySelector(`[data-o="${i+1}"]`).focus();if(S.code.replace(/\s/g,'').length===4)check()}
+if(t.id==='q'){S.q=t.value;const ml=document.getElementById('ml');const tmp=document.createElement('div');tmp.innerHTML=mem();ml.innerHTML=tmp.querySelector('#ml').innerHTML}
+});
+function check(){if(S.code.replace(/\s/g,'')==='1234'){S.v='home';R();setTimeout(()=>toast('ملتقى اهالي قرن ظبي','أهلاً بك! لديك خبران جديدان'),500)}else{toast('رمز غير صحيح','للتجربة استخدم 1234');S.code='';R()}}
+scr.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
+if(b.dataset.call!==undefined){e.preventDefault();toast('اتصال','في التطبيق الحقيقي يفتح الاتصال أو واتساب للرقم '+b.dataset.call);return}
+if(b.dataset.go){close();S.v=b.dataset.go;R();return}
+if(b.dataset.meet){S.m=+b.dataset.meet;S.v='meet';R();return}
+if(b.dataset.br){S.br=b.dataset.br;R(true);return}
+if(b.dataset.n!==undefined){const n=NEWS[+b.dataset.n];n.n=0;sheet(`<div class="h" style="display:flex;gap:8px;align-items:center"><span class="pill p-${n.k}">${n.kl}</span><time style="font-size:12px;color:var(--mute)">${n.ti}</time></div><h4 style="text-align:start;margin:8px 0">${esc(n.t)}</h4><p style="margin:0 0 14px;color:#c9d6d6">${link(n.b)}</p>${n.k==='wed'?`<button class="btn ghost" data-a="map">موقع الرجال على الخريطة</button>`:''}`);return}
+if(b.dataset.mem!==undefined){const m=MEMBERS[+b.dataset.mem];sheet(`<span class="av">${m[0][0]}</span><h4>${m[0]}</h4><div class="sub">${m[1]} · الرياض${m[3]?' · '+m[3]:''}<br><span style="direction:ltr;display:inline-block">${fmt(m[2])}</span></div><div class="row2"><button class="btn" data-a="callm">اتصال</button><button class="btn" style="background:#25a35a" data-a="wa">واتساب</button></div>`);return}
+if('yt' in b.dataset){toast('يوتيوب','في التطبيق الحقيقي يفتح المقطع في يوتيوب');return}
+const a=b.dataset.a;
+if(a==='send'){S.v='code';S.code='';R();setTimeout(()=>{const f=scr.querySelector('[data-o="0"]');f&&f.focus()},50);return}
+if(a==='tg'){toast('بوت الملتقى في تيليجرام','رمز الدخول: 1234');setTimeout(()=>{S.code='1234';R();setTimeout(check,600)},1200);return}
+if(a==='resend'){toast('تم','أُعيد إرسال الرمز عبر تيليجرام');return}
+if(a==='change'){S.v='login';R();return}
+if(a==='me'){const own=S.ph==='0555555555';sheet(`<span class="av">${own?'ص':'ع'}</span><h4>${own?'صالح بن علي':'عضو تجريبي'}</h4><div class="sub">${own?'المالك':'عضو'} · <span style="direction:ltr;display:inline-block">${fmt(S.ph)}</span></div><button class="btn" data-a="out" style="background:#c4383f;font-size:17px;min-height:54px">تسجيل الخروج</button><div style="height:10px"></div><button class="btn ghost" data-a="x" style="font-size:16px;min-height:50px">رجوع</button>`);return}
+if(a==='x'){close();return}
+if(a==='out'){close();Object.assign(S,{v:'login',ph:'',code:'',going:false,g:0});R();toast('تم تسجيل الخروج','يمكنك الدخول من جديد برقم آخر');return}
+if(a==='go'){S.going=!S.going;S.g=0;R(true);if(S.going)toast('تم تسجيل حضورك','نراك في الملتقى السادس بإذن الله');return}
+if(a==='p'){S.g=Math.min(10,S.g+1);R(true);return}if(a==='m'){S.g=Math.max(0,S.g-1);R(true);return}
+if(a==='callm'||a==='wa'||a==='map'){toast(a==='map'?'الخريطة':a==='wa'?'واتساب':'اتصال','في التطبيق الحقيقي يفتح مباشرة');close();return}
+if(a==='newreq'){sheet(`<h4>طلب جديد</h4><div class="sub">اختر نوع الطلب</div><div style="display:grid;gap:8px"><button class="btn ghost" data-a="rq">تعديل الاسم</button><button class="btn ghost" data-a="rq">إعلان مناسبة</button><button class="btn ghost" data-a="rq">دعم فني</button></div>`);return}
+if(a==='rq'){close();REQS.unshift({t:b.textContent,d:'أُرسل الآن',s:'new',sl:'جديد'});R(true);toast('تم إرسال طلبك','سيصلك إشعار عند الرد');return}
+if(a==='compose'){S.kind='mtq';sheet(composeH());return}
+if(b.dataset.kind){S.kind=b.dataset.kind;const t=document.getElementById('nt').value,bb=document.getElementById('nb').value;sheet(composeH(t,bb));return}
+if(a==='publish'){const t=document.getElementById('nt').value.trim()||'خبر تجريبي',bb=document.getElementById('nb').value.trim()||'نص الخبر';const K={mtq:'الملتقى',wed:'زواج',con:'تعزية',urg:'عاجل',news:'خبر'};NEWS.unshift({k:S.kind,kl:K[S.kind],t,b:bb,ti:'الآن',n:1});close();toast(S.kind==='con'?t:K[S.kind]+': '+t,'وصل إشعار لكل الأعضاء');return}
+});
+function composeH(t='',bb=''){const K=[['mtq','الملتقى'],['wed','زواج'],['con','تعزية'],['urg','عاجل'],['news','خبر']];return `<h4>إرسال خبر</h4><div class="sub">يصل إشعاراً فورياً لكل الأعضاء</div><div class="kinds">${K.map(([k,l])=>`<button class="chip ${S.kind===k?'on':''}" data-kind="${k}">${l}</button>`).join('')}</div><label for="nt">العنوان</label><input id="nt" class="fld" value="${esc(t)}" placeholder="مثال: موعد الملتقى السادس"><label for="nb">النص</label><textarea id="nb" class="fld" placeholder="اكتب الخبر هنا">${esc(bb)}</textarea><div style="height:12px"></div><button class="btn gold" data-a="publish">إرسال للجميع</button>`}
+setInterval(()=>{if(S.v==='home'){const e=document.getElementById('cd');if(e){const[d,h,m,s]=cd();e.innerHTML=cdh(d,h,m,s)}}},1000);
+R();
+</script>
+</body>
+</html>
