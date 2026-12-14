@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>دخول تلقائي — ملتقى اهالي قرن ظبي</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f1a1b;color:#eef3f2;font:18px/1.6 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+a.go{display:block;background:#cd903e;color:#1b1205;text-decoration:none;font-weight:700;border-radius:16px;padding:18px 24px;font-size:20px;margin:20px 0}
+a.test{color:#a9bcbd;font-size:13px}
+small{color:#a9bcbd;display:block;margin-bottom:18px}
+img{width:110px;height:110px;background:#fff;border-radius:50%;padding:6px}
+</style>
+</head>
+<body>
+<div>
+<img src="logo.png" alt="">
+<h2>جارٍ فتح التطبيق…</h2>
+<a class="go" id="go" href="#">دخول تلقائي</a>
+<small id="note">إذا لم يفتح التطبيق، ارجع إليه واكتب الرمز من رسالة تيليجرام.</small>
+<!-- For testing before the store version: remove before launch. -->
+<a class="test" id="test" href="#">تجربة على Expo Go</a>
+</div>
+<script>
+// The number and code come after '#' in the Telegram button's link,
+// so they are never sent to any server; we only hand them to the app.
+var h = new URLSearchParams(location.hash.slice(1));
+var p = (h.get('p') || '').replace(/\D/g, ''), c = (h.get('c') || '').replace(/\D/g, '');
+history.replaceState(null, '', location.pathname); // don't keep the code in the address bar
+if (p && c) {
+  var q = 'login?p=' + p + '&c=' + c;
+  var app = 'garndhabi://' + q;
+  document.getElementById('go').href = app;
+  document.getElementById('test').href = 'exp://10.0.0.13:8081/--/' + q;
+  setTimeout(function () { location.href = app; }, 300);
+} else {
+  document.querySelector('h2').textContent = 'الرابط غير مكتمل';
+  document.getElementById('go').style.display = 'none';
+  document.getElementById('test').style.display = 'none';
+  document.getElementById('note').textContent = 'ارجع إلى التطبيق واكتب الرمز من رسالة تيليجرام.';
+}
+</script>
+</body>
+</html>
